@@ -87,6 +87,24 @@ sup{font-size:.62em;vertical-align:.7em;margin-left:1px}
 .hc .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between}
 .g1{background:linear-gradient(160deg,#fcc6da,#f47aa8)}.g2{background:linear-gradient(160deg,#e0dbff,#b9adff)}.g3{background:linear-gradient(160deg,#f4f9c4,#e3f16f)}.g4{background:linear-gradient(160deg,#fbc0d6,#c4b8ff)}.g5{background:linear-gradient(160deg,#d9d3ff,#e9f39a)}
 .wform{display:grid;gap:10px;margin-top:auto}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entry{border:0;border-radius:30px;padding:16px;text-align:left;display:flex;flex-direction:column;gap:3px;min-height:150px;color:var(--ink);position:relative}
+.entry .ek{font-size:11.5px;color:rgba(17,16,20,.55);text-transform:uppercase}
+.entry b{font-weight:400;font-size:22px;line-height:1.02;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px}
+.entry small{font-size:12px;color:rgba(17,16,20,.65);line-height:1.3;margin-top:auto;padding-right:36px}
+.entry .cb{position:absolute;right:12px;bottom:12px}
+.authtop{display:flex;align-items:center;justify-content:space-between}
+.aform{display:grid;gap:10px}
+.pillin select{border:0;background:none;outline:0;width:100%;font-size:16px;padding:12px 0;appearance:none;-webkit-appearance:none;color:var(--ink)}
+.flabel{font-size:11.5px;color:var(--mut);text-transform:uppercase;margin:4px 0 -4px 18px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.4;color:var(--ink);padding:4px 2px}
+.chk input{width:18px;height:18px;accent-color:var(--ink);margin-top:1px;flex:none}
+.chk a{color:var(--vh)}
+.or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:12px}
+.or::before,.or::after{content:'';flex:1;height:1px;background:rgba(17,16,20,.12)}
+.lnk{border:0;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:13px;justify-self:end;padding:2px}
+.acct{margin-left:auto;border:0;background:var(--glass);border-radius:999px;padding:9px 14px;font-size:12.5px;color:var(--ink)}
+.acct b{font-weight:400;color:var(--vh)}
 .pillin{display:flex;align-items:center;background:var(--glass2);border-radius:999px;padding:0 20px;min-height:54px}
 .pillin input{border:0;background:none;outline:0;width:100%;font-size:16px;padding:12px 0}
 .pillin input::placeholder{color:var(--soft)}
@@ -286,7 +304,7 @@ legend{padding:0;margin-bottom:6px;font-size:12px;color:var(--mut);text-transfor
   <div class="ahead">
    <div class="av" id="meDot" aria-hidden="true"></div>
    <button id="toTrend" aria-label="Haftanın viralleri" style="border:0;background:none;padding:0 4px;display:grid;place-items:center"><img data-logo src="data:," alt="Viral House" style="height:36px;width:auto"></button>
-   <div class="seg" role="group" aria-label="Rol"><button id="rB">Marka</button><button id="rI">Influencer</button></div>
+   <button class="acct" id="acct" aria-label="Hesabım"></button>
   </div>
   <div class="scroll" id="scroll">
 
@@ -299,14 +317,20 @@ legend{padding:0;margin-bottom:6px;font-size:12px;color:var(--mut);text-transfor
      <div class="hc g2"><div class="d"><span>02</span><span>Kaydır</span></div><b>Sağa evet, sola geç</b><div class="ft"><span></span><span class="cb sm">→</span></div></div>
      <div class="hc g3"><div class="d"><span>03</span><span>Eşleş</span></div><b>Sohbet ve teklif açılır</b><div class="ft"><span></span><span class="cb sm">♡</span></div></div>
     </div>
-    <form class="wform" id="wform">
-     <label class="pillin"><input id="wname" placeholder="Adın ya da marka adın" aria-label="Adın ya da marka adın" autocomplete="off"></label>
-     <div class="roles" role="group" aria-label="Rolün">
-      <button type="button" id="wB" aria-pressed="true">Markayım</button>
-      <button type="button" id="wI" aria-pressed="false">Influencer'ım</button>
+    <div class="wform">
+     <div class="entries">
+      <button class="entry g1" id="goB"><span class="ek">Markalar için</span><b>Marka<br>girişi</b><small>Influencer bul, teklif gönder</small><span class="cb sm">→</span></button>
+      <button class="entry g2" id="goI"><span class="ek">Creator'lar için</span><b>Influencer<br>girişi</b><small>Markalarla eşleş, işbirliği al</small><span class="cb sm">→</span></button>
      </div>
-     <button class="btn wide" type="submit">Başla <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-    </form>
+     <p class="note" style="margin:2px 0 0">Hesabın yok mu? Girişte <b style="font-weight:500">Kayıt ol</b>'u seç.</p>
+    </div>
+   </section>
+
+   <section class="screen" id="sAuth">
+    <div class="authtop"><button class="cb" id="aBack" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button><img data-logo src="data:," alt="Viral House" style="height:38px;width:auto"></div>
+    <h2 class="hx" id="aTitle"></h2>
+    <div class="roles" id="aMode" role="tablist" aria-label="Giriş ya da kayıt"><button type="button" data-m="in">Giriş yap</button><button type="button" data-m="up">Kayıt ol</button></div>
+    <form class="aform" id="aform" novalidate></form>
    </section>
 
    <section class="screen" id="sConn">
@@ -361,6 +385,8 @@ legend{padding:0;margin-bottom:6px;font-size:12px;color:var(--mut);text-transfor
     <p class="sub" id="profSub"></p>
     <div class="stack" id="profConn"></div>
     <form id="pform"></form>
+    <button class="btn wh wide" id="logout">Çıkış yap</button>
+    <p class="note" id="logoutNote">Demo: diğer tarafı görmek için çıkış yap, öbür girişi seç.</p>
    </section>
   </div>
 
@@ -554,7 +580,7 @@ function render(){
  else d.innerHTML=q.slice(0,2).reverse().map((x,k,a)=>cardHTML(x,k<a.length-1)).join('');
  $('#bNo').disabled=$('#bYes').disabled=!q.length;$('#bUndo').disabled=!S.hist[S.role].length;
  const top=d.querySelector('.card:not(.back)');if(top)drag(top);
- $('#rB').setAttribute('aria-pressed',isB);$('#rI').setAttribute('aria-pressed',!isB);
+ $('#acct').innerHTML=(isB?'Marka':'Influencer')+' hesabı · <b>'+esc(first(me().name))+'</b>';
  $('#meDot').textContent=ini(me().name);$('#meDot').style.background=tone(me().id);
  $('#stat').textContent=`Şu an ${isB?'marka':'influencer'} olarak geziyorsun · ${Object.keys(S.sw[S.role]).length} kaydırma · ${S.matches[S.role].length} eşleşme`;
  renderInbox();renderTrends()}
@@ -751,20 +777,63 @@ $('#pform').onsubmit=e=>{
  S.sw[S.role]={};S.hist[S.role]=[];S.matches[S.role]=[];S.th[S.role]={};save();tab('sDeck');render();toast('Kaydedildi; deste yeni kriterlerine göre dizildi')};
 
 function tab(id){
- const a=$('#app');a.classList.toggle('wel',id==='sWel');a.classList.toggle('conn',id==='sConn');a.classList.toggle('chat',id==='sChat');
+ const a=$('#app');a.classList.toggle('wel',id==='sWel');a.classList.toggle('conn',id==='sConn'||id==='sAuth');a.classList.toggle('chat',id==='sChat');
  if(id!=='sChat')openId=null;
  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
  document.querySelectorAll('.nav [data-s]').forEach(b=>b.setAttribute('aria-selected',b.dataset.s===id));
  $('#scroll').scrollTop=0;if(id==='sProf')form();if(id==='sConn')refreshConn()}
 document.querySelectorAll('.nav [data-s]').forEach(b=>b.onclick=()=>tab(b.dataset.s));
 const setRole=r=>{if(S.role===r)return;S.role=r;save();render();toast(r==='brand'?'Marka olarak geziyorsun':'Influencer olarak geziyorsun');if($('#sProf').classList.contains('on'))form()};
-$('#rB').onclick=()=>setRole('brand');$('#rI').onclick=()=>setRole('inf');
+$('#acct').onclick=()=>tab('sProf');
 
-let wr=S.role;
-const wset=r=>{wr=r;$('#wB').setAttribute('aria-pressed',r==='brand');$('#wI').setAttribute('aria-pressed',r==='inf');$('#wname').placeholder=r==='brand'?'Örn. Narçiçeği Kozmetik':'Örn. Selin Aydın'};
-wset(wr);$('#wB').onclick=()=>wset('brand');$('#wI').onclick=()=>wset('inf');
-$('#wform').onsubmit=e=>{e.preventDefault();const n=$('#wname').value.trim();S.role=wr;if(n)S.prof[wr].name=n.slice(0,40);S.started=true;save();render();
- if(wr==='inf')tab('sConn');else{tab('sDeck');toast('Hoş geldin'+(n?', '+n:''))}};
+// ---------- giriş / kayıt (demo: hesaplar bu tarayıcıda tutulur) ----------
+let ar='brand',am='in';
+const field=(id,ph,type='text',val='',attrs='')=>`<label class="pillin"><input id="${id}" type="${type}" placeholder="${ph}" aria-label="${ph}" value="${esc(String(val))}" ${attrs}></label>`;
+const selectF=(id,label,opts,val)=>`<span class="flabel">${label}</span><label class="pillin"><select id="${id}" aria-label="${label}">${opts.map(o=>`<option${o===val?' selected':''}>${esc(o)}</option>`).join('')}</select></label>`;
+function openAuth(r,m='in'){ar=r;am=m;tab('sAuth');renderAuth()}
+function renderAuth(){
+ const isB=ar==='brand';
+ $('#aTitle').innerHTML=`<span class="lt">${isB?'Marka':'Influencer'}</span><span>${am==='in'?'girişi':'kaydı'}</span>`;
+ $('#aMode').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.m===am);b.onclick=()=>{am=b.dataset.m;renderAuth()}});
+ const p=S.prof[ar];
+ $('#aform').innerHTML=am==='in'
+  ?`${field('aMail','E-posta','email','','autocomplete="email" inputmode="email"')}${field('aPass','Şifre','password','','autocomplete="current-password"')}
+    <button type="button" class="lnk" id="aForgot">Şifremi unuttum</button>
+    <button class="btn wide" type="submit">Giriş yap</button>
+    <div class="or">ya da</div>
+    <button type="button" class="btn gl wide" id="aCode">E-postama giriş kodu gönder</button>
+    <p class="note">Demo: herhangi bir e-posta ve şifreyle girebilirsin.</p>`
+  :(isB
+   ?`${field('aName','Marka adı','text','','autocomplete="organization"')}${selectF('aSect','Sektör',SECT,p.sector)}<span class="flabel">Post başı bütçe (₺)</span>${field('aBudget','Post başı bütçe (₺)','number',p.budget,'min="0" inputmode="numeric"')}`
+   :`${field('aName','Ad soyad','text','','autocomplete="name"')}<div class="two"><div style="display:grid;gap:10px"><span class="flabel">Yaş</span>${field('aAge','Yaş','number',p.age,'min="18" max="99" inputmode="numeric"')}</div><div style="display:grid;gap:10px">${selectF('aCity','Şehir',CITY,p.city)}</div></div>`)
+   +`${field('aMail','E-posta','email','','autocomplete="email" inputmode="email"')}${field('aPass','Şifre (en az 6 karakter)','password','','autocomplete="new-password"')}
+    <label class="chk"><input type="checkbox" id="aAdult">${isB?'Markam adına işlem yapmaya yetkiliyim ve 18 yaşından büyüğüm.':'18 yaşından büyüğüm.'}</label>
+    <label class="chk"><input type="checkbox" id="aTerms"><span><a href="#" onclick="return false">Kullanım Koşulları</a>'nı ve <a href="#" onclick="return false">KVKK Aydınlatma Metni</a>'ni okudum, kabul ediyorum. Uygunsuz içeriğe sıfır tolerans uygulanır.</span></label>
+    <button class="btn wide" type="submit">Hesap oluştur</button>`;
+ const fg=$('#aForgot');if(fg)fg.onclick=()=>toast('Şifre sıfırlama bağlantısı e-postana gönderildi (demo)');
+ const cd=$('#aCode');if(cd)cd.onclick=()=>{const m=$('#aMail').value.trim();if(!/.+@.+\..+/.test(m)){toast('Önce e-postanı yaz');$('#aMail').focus();return}toast('6 haneli kod '+m+' adresine gönderildi (demo)')};
+}
+function enter(isNew){
+ S.role=ar;S.started=true;save();render();
+ const n=first(me().name);
+ if(ar==='inf'&&(isNew||!Object.keys(S.prof.inf.acc).length)){tab('sConn');toast(isNew?'Hesabın oluşturuldu. Şimdi hesaplarını bağla.':'Hoş geldin, '+n)}
+ else{tab('sDeck');toast(isNew?'Hesabın oluşturuldu. Hoş geldin, '+n:'Hoş geldin, '+n)}}
+$('#aform').onsubmit=e=>{e.preventDefault();
+ const mail=$('#aMail').value.trim(),pass=$('#aPass').value;
+ if(!/.+@.+\..+/.test(mail)){toast('Geçerli bir e-posta yaz');$('#aMail').focus();return}
+ if(am==='in'){if(pass.length<4){toast('Şifreni yaz');$('#aPass').focus();return}enter(false);return}
+ const name=$('#aName').value.trim();
+ if(!name){toast(ar==='brand'?'Marka adını yaz':'Adını yaz');$('#aName').focus();return}
+ if(pass.length<6){toast('Şifre en az 6 karakter olmalı');$('#aPass').focus();return}
+ if(!$('#aAdult').checked||!$('#aTerms').checked){toast('Devam etmek için iki kutuyu da işaretle');return}
+ const p=S.prof[ar];p.name=name.slice(0,40);
+ if(ar==='brand'){p.sector=$('#aSect').value;const b=Math.round(Number($('#aBudget').value));if(b>0)p.budget=b}
+ else{const a=Math.round(Number($('#aAge').value));if(a<18){toast('18 yaşından büyük olmalısın');return}p.age=a;p.city=$('#aCity').value;S.prof.inf.acc={}}
+ S.sw[ar]={};S.hist[ar]=[];S.matches[ar]=[];S.th[ar]={};
+ enter(true)};
+$('#goB').onclick=()=>openAuth('brand');$('#goI').onclick=()=>openAuth('inf');
+$('#aBack').onclick=()=>tab('sWel');
+$('#logout').onclick=()=>{S.started=false;save();tab('sWel');toast('Çıkış yapıldı')};
 $('#connGo').onclick=()=>{tab('sDeck');render()};
 
 let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
